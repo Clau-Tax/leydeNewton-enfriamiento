@@ -1,9 +1,3 @@
-/* =========================================================
-   CAFÉ TÉRMICO — script.js
-   Ley de Enfriamiento de Newton aplicada a una taza de café:
-   T(t) = Tamb + (T0 - Tamb) * e^(-k t)
-   ========================================================= */
-
 (() => {
   "use strict";
 
@@ -51,9 +45,6 @@
 
   let lastResult = null;
 
-  /* =========================================================
-     UTILIDADES
-     ========================================================= */
   function parseNumber(str){
     if (str === null || str === undefined) return NaN;
     const cleaned = String(str).trim().replace(",", ".");
@@ -91,9 +82,7 @@
     return "cold";
   }
 
-  /* =========================================================
-     VALIDACIÓN
-     ========================================================= */
+ 
   function validate(){
     let ok = true;
 
@@ -136,9 +125,6 @@
     return ok;
   }
 
-  /* =========================================================
-     MODELO
-     ========================================================= */
   function temperatureAt(t, T0, Tamb, k){
     return Tamb + (T0 - Tamb) * Math.exp(-k * t);
   }
@@ -170,9 +156,6 @@
     renderChart(lastResult);
   }
 
-  /* =========================================================
-     TAZA + VAPOR
-     ========================================================= */
   function renderCup(temp){
     const b = bandFor(temp);
     readout.textContent = fmt(temp, 1) + " °C";
@@ -211,9 +194,6 @@
     infoChip.textContent = msg;
   }
 
-  /* =========================================================
-     RECIBO
-     ========================================================= */
   function ticketLine(num, title, note, formula, result){
     return `<div class="ticket-line">
       <span class="ticket-num">${num}</span>
@@ -263,9 +243,6 @@
     ticketBody.innerHTML = html;
   }
 
-  /* =========================================================
-     GRÁFICA (SVG dibujado a mano, sin librerías)
-     ========================================================= */
   function renderChart(r){
     const { T0, Tamb, k, tTarget, Tfinal } = r;
 
@@ -326,9 +303,6 @@
       </svg>`;
   }
 
-  /* =========================================================
-     EVENTOS UI
-     ========================================================= */
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     btnCalcular.querySelector(".btn-label").style.opacity = "0.4";
