@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Café Térmico · Ley de Enfriamiento de Newton</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10" style="max-width:1040px;margin:0 auto;">
+
+    <!-- ============ HEADER ============ -->
+    <header style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="logo-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M8 3.5c-.6.8-.6 1.4 0 2.2M11.5 3.5c-.6.8-.6 1.4 0 2.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-display" style="font-size:22px;font-weight:700;margin:0;letter-spacing:-.01em;">Café Térmico</h1>
+          <p class="eyebrow" style="margin:2px 0 0;">Ley de enfriamiento de Newton · para tu cafetería</p>
+        </div>
+      </div>
+      <button id="themeToggle" type="button" class="theme-btn" aria-label="Cambiar tema">
+        <span id="themeIcon">🌙</span>
+      </button>
+    </header>
+
+    <!-- ============ GRID PRINCIPAL ============ -->
+    <div style="display:grid;grid-template-columns:1fr;gap:20px;" class="main-grid">
+
+      <!-- ---------- FORMULARIO DE PEDIDO ---------- -->
+      <section class="panel" style="padding:24px;display:flex;flex-direction:column;gap:20px;">
+        <div class="panel-header" style="padding-bottom:12px;">
+          <p class="eyebrow" style="margin-bottom:4px;">Ticket de pedido</p>
+          <h2 class="font-display" style="font-size:17px;font-weight:600;margin:0;">Datos de la bebida</h2>
+        </div>
+
+        <form id="coolingForm" style="display:flex;flex-direction:column;gap:18px;" novalidate>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div>
+              <label for="t0" style="display:block;font-size:12px;font-weight:500;color:var(--text-dim);margin-bottom:6px;">T₀ — al servirse (°C)</label>
+              <input id="t0" type="text" inputmode="decimal" placeholder="92" class="field-input" style="width:100%;border-radius:9px;padding:10px 12px;font-size:14px;">
+              <p id="err-t0" class="error-msg" style="margin-top:4px;"></p>
+            </div>
+            <div>
+              <label for="tamb" style="display:block;font-size:12px;font-weight:500;color:var(--text-dim);margin-bottom:6px;">T<sub>amb</sub> — del local (°C)</label>
+              <input id="tamb" type="text" inputmode="decimal" placeholder="23" class="field-input" style="width:100%;border-radius:9px;padding:10px 12px;font-size:14px;">
+              <p id="err-tamb" class="error-msg" style="margin-top:4px;"></p>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div>
+              <label for="kval" style="display:block;font-size:12px;font-weight:500;color:var(--text-dim);margin-bottom:6px;">k — constante (min⁻¹)</label>
+              <input id="kval" type="text" inputmode="decimal" placeholder="0.09" class="field-input" style="width:100%;border-radius:9px;padding:10px 12px;font-size:14px;">
+              <p id="err-kval" class="error-msg" style="margin-top:4px;"></p>
+            </div>
+            <div>
+              <label for="tTarget" style="display:block;font-size:12px;font-weight:500;color:var(--text-dim);margin-bottom:6px;">t — minutos transcurridos</label>
+              <input id="tTarget" type="text" inputmode="decimal" placeholder="8" class="field-input" style="width:100%;border-radius:9px;padding:10px 12px;font-size:14px;">
+              <p id="err-tTarget" class="error-msg" style="margin-top:4px;"></p>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;padding-top:2px;">
+            <button id="btnCalcular" type="submit" class="btn btn-primary" style="padding:11px 20px;font-size:14px;display:flex;align-items:center;gap:8px;">
+              <span class="btn-label">Calcular</span>
+              <span id="btnLoader" class="spinner" hidden></span>
+            </button>
+            <button id="btnEjemplo" type="button" class="btn btn-ghost" style="padding:11px 16px;font-size:14px;">Pedido de ejemplo</button>
+            <button id="btnLimpiar" type="button" class="btn btn-ghost" style="padding:11px 16px;font-size:14px;">Nuevo pedido</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ---------- TAZA + LECTURA ---------- -->
+      <section class="panel" style="padding:24px;">
+        <div class="panel-header" style="padding-bottom:12px;margin-bottom:8px;">
+          <p class="eyebrow" style="margin-bottom:4px;">En vivo</p>
+          <h2 class="font-display" style="font-size:17px;font-weight:600;margin:0;">Estado de la bebida</h2>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center;" class="cup-grid">
+
+          <div id="cupStage" class="cup-stage">
+            <div id="cupAura" class="cup-aura ideal"></div>
+
+            <svg class="cup-svg" width="140" height="140" viewBox="0 0 140 140">
+              <!-- vapor -->
+              <path class="steam-path s1" d="M46 38 C 40 30, 52 24, 46 16" />
+              <path class="steam-path s2" d="M62 38 C 56 30, 68 24, 62 14" />
+              <path class="steam-path s3" d="M78 38 C 72 30, 84 24, 78 16" />
+
+              <!-- platillo -->
+              <ellipse cx="70" cy="118" rx="46" ry="7" fill="var(--panel-2)" stroke="var(--border-2)" stroke-width="1.5"/>
+
+              <!-- taza -->
+              <path d="M30 50 H98 L92 100 a24 24 0 0 1-24 20 H62 a24 24 0 0 1-24-20 Z"
+                    fill="var(--panel-2)" stroke="var(--border-2)" stroke-width="2"/>
+              <!-- líquido -->
+              <path class="cup-liquid" d="M34 54 H94 L90 60 H38 Z" fill="var(--accent-2, #7A4A1E)"/>
+              <!-- anillo del borde: indicador de banda -->
+              <ellipse id="cupRimRing" class="cup-rim-ring ideal" cx="64" cy="52" rx="34" ry="7"/>
+              <!-- asa -->
+              <path d="M98 62 h6 a14 14 0 0 1 0 28 h-6" fill="none" stroke="var(--border-2)" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div>
+              <p class="eyebrow" style="margin-bottom:4px;">Temperatura</p>
+              <p id="readout" class="font-display readout">— °C</p>
+            </div>
+            <div id="statusChip" class="status-chip ideal">
+              <span id="statusDot" class="dot"></span>
+              <span id="statusText">Esperando un pedido…</span>
+            </div>
+            <p id="infoChip" class="info-chip">☕ Completa el formulario para ver la predicción.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ---------- GRÁFICA ---------- -->
+    <section class="panel" style="padding:24px;margin-top:20px;">
+      <div class="panel-header" style="padding-bottom:12px;margin-bottom:14px;">
+        <p class="eyebrow" style="margin-bottom:4px;">Curva de enfriamiento</p>
+        <h2 class="font-display" style="font-size:17px;font-weight:600;margin:0;">Temperatura contra tiempo</h2>
+      </div>
+      <div id="chartBox" style="height:220px;"></div>
+    </section>
+
+    <!-- ---------- RECIBO ---------- -->
+    <section class="ticket-wrap" style="margin-top:20px;">
+      <div class="ticket-head">
+        <h2>☕ Café Térmico</h2>
+        <p>Recibo de cálculo · Newton's Law</p>
+      </div>
+      <div id="ticketBody" class="ticket-body">
+        <p class="empty-state">Completa el pedido y presiona <strong>Calcular</strong> para ver el desarrollo completo aquí.</p>
+      </div>
+    </section>
+
+    <footer style="text-align:center;font-size:12px;color:var(--text-faint);font-family:'Space Mono',monospace;margin-top:30px;padding-bottom:10px;">
+      Café Térmico — modelo de enfriamiento exponencial aplicado a bebidas calientes
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js" defer></script>
+
+  <style>
+    @media (min-width: 860px){
+      .main-grid{ grid-template-columns: 1fr 1fr !important; }
+    }
+    @media (max-width: 620px){
+      .cup-grid{ grid-template-columns: 1fr !important; justify-items: center; text-align:center; }
+    }
+  </style>
+</body>
+</html>

@@ -1,0 +1,418 @@
+/* =========================================================
+   CAFÉ TÉRMICO — style.css
+   Sistema visual: cafetería de barrio, tinta de recibo, vapor.
+   Tipografía: Fraunces (display) · Work Sans (cuerpo) · Space Mono (ticket)
+   ========================================================= */
+
+:root{
+  --bg:        #17100A;
+  --panel:     #221708;
+  --panel-2:   #2B1D0E;
+  --paper:     #FBF3E4;          /* color del papel del recibo, siempre claro */
+  --paper-ink: #2B1C0F;
+  --border:    #4A3720;
+  --border-2:  #5E4527;
+
+  --text:      #F4E9D8;
+  --text-dim:  #C7AF8F;
+  --text-faint:#8E7857;
+
+  --accent:    #E0973E;   /* caramelo */
+  --accent-2:  #C77A2B;   /* caramelo oscuro (hover) */
+  --cream:     #F2D9B1;
+
+  --band-scald: #E5533D;  /* muy caliente */
+  --band-ideal: #E0973E;  /* punto ideal   */
+  --band-warm:  #C9B458;  /* tibio         */
+  --band-cold:  #6E93A8;  /* frío          */
+
+  --danger: #E5533D;
+  --radius: 14px;
+  --shadow: 0 24px 60px -28px rgba(0,0,0,0.75);
+}
+
+[data-theme="light"]{
+  --bg:        #F7ECDA;
+  --panel:     #FFFFFF;
+  --panel-2:   #FBF3E4;
+  --paper:     #FFFFFF;
+  --paper-ink: #2B1C0F;
+  --border:    #E5D4B4;
+  --border-2:  #D6BE92;
+
+  --text:      #2B1C0F;
+  --text-dim:  #6B5540;
+  --text-faint:#A08862;
+
+  --accent:    #C4732E;
+  --accent-2:  #A85D22;
+  --cream:     #7A5A32;
+
+  --shadow: 0 24px 48px -30px rgba(43,28,15,0.35);
+}
+
+*{ box-sizing: border-box; }
+html{ color-scheme: dark; }
+[data-theme="light"] html{ color-scheme: light; }
+
+body{
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 900px 500px at 15% -10%, rgba(224,151,62,0.10), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 100% 10%, rgba(229,83,61,0.06), transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: "Work Sans", ui-sans-serif, system-ui, sans-serif;
+  transition: background-color .4s ease, color .4s ease;
+}
+
+.font-display{ font-family: "Fraunces", ui-serif, Georgia, serif; }
+.font-mono{ font-family: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+/* ---------- paneles ---------- */
+.panel{
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.panel-header{ border-bottom: 1px dashed var(--border-2); }
+
+.eyebrow{
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* ---------- logo taza ---------- */
+.logo-mark{
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--border-2);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ---------- inputs ---------- */
+.field-input{
+  background: var(--panel-2);
+  border: 1px solid var(--border-2);
+  color: var(--text);
+  font-family: "Space Mono", monospace;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.field-input::placeholder{ color: var(--text-faint); }
+.field-input:focus{
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(224,151,62,0.20);
+}
+.field-input.invalid{
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 0 3px rgba(229,83,61,0.18) !important;
+}
+.error-msg{
+  min-height: 15px;
+  font-size: 12px;
+  color: var(--danger);
+  font-family: "Space Mono", monospace;
+}
+
+/* ---------- botones ---------- */
+.btn{
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: transform .15s ease, background-color .2s ease, border-color .2s ease, opacity .2s ease;
+}
+.btn:active{ transform: translateY(1px); }
+.btn:disabled{ opacity: .5; cursor: not-allowed; }
+
+.btn-primary{
+  background: var(--accent);
+  color: #1B1207;
+  border: 1px solid var(--accent);
+}
+.btn-primary:hover:not(:disabled){ background: var(--accent-2); }
+
+.btn-ghost{
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-2);
+}
+.btn-ghost:hover:not(:disabled){ border-color: var(--accent); color: var(--accent); }
+
+.spinner{
+  width: 15px; height: 15px;
+  border: 2px solid rgba(27,18,7,0.35);
+  border-top-color: #1B1207;
+  border-radius: 50%;
+  display: inline-block;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin{ to{ transform: rotate(360deg); } }
+
+/* ---------- interruptor de tema (sol/luna) ---------- */
+.theme-btn{
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--panel-2);
+  border: 1px solid var(--border-2);
+  color: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  transition: border-color .2s ease, transform .3s ease;
+}
+.theme-btn:hover{ border-color: var(--accent); transform: rotate(15deg); }
+
+/* =========================================================
+   TAZA + VAPOR  (elemento firma)
+   ========================================================= */
+.cup-stage{
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 220px;
+}
+
+.cup-aura{
+  position: absolute;
+  width: 190px; height: 190px;
+  border-radius: 50%;
+  filter: blur(38px);
+  opacity: .38;
+  transition: background-color .6s ease;
+  z-index: 0;
+}
+.cup-aura.scald{ background: var(--band-scald); }
+.cup-aura.ideal{ background: var(--band-ideal); }
+.cup-aura.warm{  background: var(--band-warm); }
+.cup-aura.cold{  background: var(--band-cold); }
+
+.cup-svg{ position: relative; z-index: 1; overflow: visible; }
+
+.steam-path{
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  opacity: 0;
+  transform-origin: bottom center;
+}
+.steam-on .steam-path{
+  animation: steam-rise 3.2s ease-in-out infinite;
+}
+.steam-path.s2{ animation-delay: .5s !important; }
+.steam-path.s3{ animation-delay: 1s !important; }
+
+@keyframes steam-rise{
+  0%   { opacity: 0;    transform: translateY(4px) scaleY(.85); }
+  20%  { opacity: .55; }
+  50%  { opacity: .35;  transform: translateY(-10px) scaleY(1.05); }
+  100% { opacity: 0;    transform: translateY(-22px) scaleY(1.15); }
+}
+
+.cup-liquid{ transition: fill .5s ease; }
+.cup-rim-ring{
+  fill: none;
+  stroke-width: 3;
+  transition: stroke .5s ease, opacity .5s ease;
+}
+.cup-rim-ring.scald{ stroke: var(--band-scald); }
+.cup-rim-ring.ideal{ stroke: var(--band-ideal); }
+.cup-rim-ring.warm{  stroke: var(--band-warm); }
+.cup-rim-ring.cold{  stroke: var(--band-cold); }
+
+/* ---------- lectura + chip de estado ---------- */
+.readout{
+  font-family: "Fraunces", serif;
+  font-weight: 700;
+  font-size: 40px;
+  letter-spacing: -.01em;
+}
+
+.status-chip{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: background-color .4s ease, color .4s ease, border-color .4s ease;
+}
+.status-chip .dot{ width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+.status-chip.scald{ background: rgba(229,83,61,.14); color: var(--band-scald); border-color: rgba(229,83,61,.35); }
+.status-chip.scald .dot{ background: var(--band-scald); }
+
+.status-chip.ideal{ background: rgba(224,151,62,.16); color: var(--band-ideal); border-color: rgba(224,151,62,.4); }
+.status-chip.ideal .dot{ background: var(--band-ideal); }
+
+.status-chip.warm{ background: rgba(201,180,88,.16); color: var(--band-warm); border-color: rgba(201,180,88,.38); }
+.status-chip.warm .dot{ background: var(--band-warm); }
+
+.status-chip.cold{ background: rgba(110,147,168,.16); color: var(--band-cold); border-color: rgba(110,147,168,.4); }
+.status-chip.cold .dot{ background: var(--band-cold); }
+
+.info-chip{
+  font-family: "Space Mono", monospace;
+  font-size: 12px;
+  color: var(--text-dim);
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   GRÁFICA (SVG dibujado a mano)
+   ========================================================= */
+.chart-box svg{ width: 100%; height: 100%; display: block; }
+.chart-ideal-band{ fill: var(--accent); opacity: .08; }
+.chart-amb-line{ stroke: var(--text-faint); stroke-width: 1; stroke-dasharray: 4 4; }
+.chart-curve{ fill: none; stroke: var(--accent); stroke-width: 2.5; }
+.chart-fill{ opacity: .18; }
+.chart-marker{ fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
+.chart-label{ font-family: "Space Mono", monospace; font-size: 10px; fill: var(--text-faint); }
+
+/* =========================================================
+   RECIBO — ticket de caja registradora
+   ========================================================= */
+.ticket-wrap{
+  background: var(--paper);
+  color: var(--paper-ink);
+  border-radius: 4px;
+  position: relative;
+  box-shadow: var(--shadow);
+  padding-bottom: 14px;
+}
+.ticket-wrap::after{
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 14px;
+  background:
+    linear-gradient(135deg, var(--paper) 50%, transparent 50%) 0 0,
+    linear-gradient(-135deg, var(--paper) 50%, transparent 50%) 0 0;
+  background-size: 16px 16px;
+  background-repeat: repeat-x;
+}
+
+.ticket-head{
+  text-align: center;
+  padding: 22px 22px 14px;
+  border-bottom: 1px dashed #C9B48A;
+}
+.ticket-head h2{
+  font-family: "Fraunces", serif;
+  font-weight: 700;
+  font-size: 18px;
+  margin: 0 0 4px;
+  letter-spacing: .02em;
+}
+.ticket-head p{
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  color: #8A7658;
+  margin: 0;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.ticket-body{ padding: 6px 22px 4px; }
+
+.ticket-line{
+  padding: 14px 0;
+  border-bottom: 1px dashed #DCCBA2;
+}
+.ticket-line:last-child{ border-bottom: none; }
+
+.ticket-num{
+  font-family: "Space Mono", monospace;
+  font-size: 10.5px;
+  letter-spacing: .1em;
+  color: #A38A5C;
+  text-transform: uppercase;
+}
+.ticket-title{
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+  font-size: 14.5px;
+  margin: 2px 0 6px;
+  color: #2B1C0F;
+}
+.ticket-note{
+  font-size: 13px;
+  color: #6B5540;
+  line-height: 1.55;
+  margin: 0 0 6px;
+}
+.ticket-formula{
+  font-family: "Space Mono", monospace;
+  font-size: 12.5px;
+  background: #F1E4C8;
+  border: 1px dashed #D6BE92;
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  overflow-x: auto;
+  white-space: pre;
+  color: #2B1C0F;
+}
+.ticket-result{
+  font-family: "Fraunces", serif;
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--accent-2);
+}
+
+.empty-state{
+  color: var(--text-faint);
+  font-size: 13.5px;
+  padding: 30px 4px;
+  text-align: center;
+}
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+.toast{
+  position: fixed;
+  left: 50%; bottom: 26px;
+  transform: translate(-50%, 16px);
+  background: var(--panel-2);
+  border: 1px solid var(--border-2);
+  color: var(--text);
+  font-family: "Space Mono", monospace;
+  font-size: 13px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+  z-index: 60;
+  max-width: min(90vw, 420px);
+  text-align: center;
+}
+.toast.show{ opacity: 1; transform: translate(-50%, 0); }
+
+::selection{ background: rgba(224,151,62,.32); }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+
+@media (max-width: 767px){
+  .readout{ font-size: 32px; }
+  .cup-stage{ height: 180px; }
+}
